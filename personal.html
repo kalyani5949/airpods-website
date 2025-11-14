@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    .nav-links .active {
+    color: #2F71FF;
+}
+
+.account-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 50px;
+      gap: 100px;
+      position: relative;
+    }
+
+    /* --- Sidebar --- */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .sidebar button {
+      background-color: white;
+      color: rgb(0, 0, 0);
+      border: none;
+      padding: 20px 30px;
+      border-radius: 15px;
+      font-size: 20px;
+      font-weight: 600;
+      box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 300px;
+    }
+
+    .sidebar button.active {
+      background-color: #2979FF;
+         color: white;
+    }
+
+    .sidebar button:hover {
+      transform: translateY(-2px);
+      background-color: #2979FF;
+    }
+
+    /* --- Form Section --- */
+    .account-form {
+      flex: 1;
+      max-width: 800px;
+      position: relative;
+    }
+
+    .account-header {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 25px;
+    }
+
+    .name-row .form-group {
+      flex: 1;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 18px;
+      border: 1px solid #000;
+      border-radius: 10px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: #2979FF;
+      box-shadow: 0 0 5px #2979FF;
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .update-btn {
+      background-color: #2979FF;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .update-btn:hover {
+      background-color: #2979FF;
+    }
+
+    
+
+@media (max-width: 1200px) {
+  .account-container {
+    padding: 40px;
+    gap: 60px;
+  }
+
+  .sidebar button {
+    width: 250px;
+    font-size: 18px;
+    padding: 16px 30px;
+  }
+
+  .account-header {
+    font-size: 28px;
+  }
+
+  input {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .update-btn {
+    font-size: 18px;
+    padding: 14px 35px;
+  }
+
+  .profile-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Tablets ≤992px */
+@media (max-width: 992px) {
+  .account-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    gap: 40px;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 0;
+  }
+
+  .sidebar button {
+    width: 45%;
+    font-size: 16px;
+    padding: 14px 20px;
+  }
+
+  .account-form {
+    max-width: 90%;
+    position: relative;
+  }
+
+  .name-row {
+    flex-direction: column;
+  }
+
+  .profile-img {
+    position: static;
+    margin: 0 auto 20px auto;
+  }
+}
+
+/* Small Tablets / Large Mobile ≤768px */
+@media (max-width: 768px) {
+  .sidebar button {
+    width: 100%;
+    font-size: 15px;
+    padding: 12px 15px;
+  }
+
+  .account-header {
+    font-size: 24px;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  input {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  .update-btn {
+    font-size: 16px;
+    padding: 12px 25px;
+  }
+}
+</style>
+</head>
+<body>
+ 
+   <header class="navbar">
+
+    <!-- Left: Logo -->
+    <div class="logo-section">
+        <img src="images/logo.png" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+    <!-- Center: Nav links + Search -->
+   <div class="center-section">
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </nav>
+
+        <!-- Search Box (below navlinks) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+    </div>
+
+        <div class="right-icons">
+    <div class="user-wrapper">
+        <img src="images/user.png" class="user-img" id="userIcon">
+
+        <!-- ACCOUNT MENU DROPDOWN -->
+        <div class="account-menu" id="accountMenu">
+            <h3>My Accounts</h3>
+            <div class="dotted-line"></div>
+
+            <a href="personal.html">Account Information</a>
+            <a href="orders.html">My order</a>
+            <a href="tracking.html">Tracking order</a>
+            <a href="password.html">Password Manager</a>
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+
+    <i class="fa-regular fa-heart" id="heartIcon"></i>
+    <i class="fa-solid fa-cart-shopping" id="cartIcon"></i>
+    <i class="fa-regular fa-bell" id="bellIcon"></i>
+</div>
+</header>
+
+ <div class="account-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <button class="active" onclick="window.location.href='personalinfo.html'">Personal Information</button>
+      <button onclick="window.location.href='orders.html'">My Order</button>
+      <button onclick="window.location.href='password.html'">Password Manager</button>
+      <button onclick="window.location.href='logout.html'">Logout</button>
+    </div>
+
+    <!-- Form Section -->
+    <div class="account-form">
+      <h2 class="account-header">My Account</h2>
+     
+
+      <form>
+        <!-- First + Last name in one row -->
+        <div class="name-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="">
+          </div>
+        </div>
+
+        <!-- Other fields single row -->
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" placeholder="">
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <input type="text" id="gender" placeholder="">
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="update-btn">Update Change</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+
+<footer class="footer">
+  <div class="footer-row">
+
+   <div class="logo-section">
+        <img src="images/logo.png" alt="Logo" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+
+    <!-- Customer service -->
+    <div class="footer-col">
+      <h3>Customer service</h3>
+      <a href="#">My Account</a>
+      <a href="#">Checkup</a>
+      <a href="#">FAQ</a>
+      <a href="#">Return</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h3>Company</h3>
+      <a href="#">About us</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact us</a>
+      <a href="#">policy</a>
+    </div>
+
+    <!-- Our information -->
+    <div class="footer-col">
+      <h3>Our information</h3>
+      <a href="#">Privacy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Customer Feed back</a>
+    </div>
+
+    <!-- Contact section -->
+    <div class="footer-contact">
+      <p><strong>Mobile:</strong> 123-456-789</p>
+      <p><strong>Email:</strong> Airnew@gmail.com</p>
+      <p><strong>Address:</strong> 12, north city-001</p>
+
+     
+      <div class="social-icons">
+        <img src="images/whatapp.png" alt="WhatsApp">
+        <img src="images/facebook.png" alt="Facebook">
+        <img src="images/insta.png" alt="Instagram">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 airnew. co. All rights reserved.</p>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+
+<script>
+    const userIcon = document.getElementById("userIcon");
+    const accountMenu = document.getElementById("accountMenu");
+
+    // Toggle dropdown
+    userIcon.addEventListener("click", () => {
+        accountMenu.style.display =
+            accountMenu.style.display === "block" ? "none" : "block";
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (event) => {
+        if (!userIcon.contains(event.target) &&
+            !accountMenu.contains(event.target)) {
+            accountMenu.style.display = "none";
+        }
+    });
+
+    // Redirect icons
+    document.getElementById("heartIcon").onclick = () => {
+        window.location.href = "wishlist.html";
+    };
+
+    document.getElementById("cartIcon").onclick = () => {
+        window.location.href = "cart.html";
+    };
+
+    document.getElementById("bellIcon").onclick = () => {
+        window.location.href = "notifications.html";
+    };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    .nav-links .active {
+    color: #2F71FF;
+}
+
+.container {
+    width: 100%;
+    max-width: 1300px;
+    margin-bottom: 50px;
+  
+}
+
+/* ORDER HEADER BOX */
+.order-header {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 200px;
+    border: 1px solid #cfcfcf;
+    padding: 25px;
+    border-radius: 5px;
+    align-items: center;
+    gap: 20px;
+}
+
+.order-header h4 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.order-header p {
+    margin: 4px 0 0;
+    font-size: 20px;
+}
+
+/* INVOICE BUTTON */
+.invoice-btn {
+    background: #2979ff;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 25px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    padding: 20px;
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    border-radius: 5px;
+     width: 100%;
+     height:280px;
+}
+
+.product-img img {
+    width: 180px;
+}
+
+.product-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding-left: 20px;
+    width: 100%;
+    align-items: center;
+}
+
+.product-details h4 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.product-details p {
+    font-size: 20px;
+}
+
+
+.detail-row {
+    background: #2979ff;
+    color: white;
+    margin-top: 25px;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 4px;
+    font-size: 20px;
+}
+
+/* TOTAL ROW */
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0 0;
+    font-size: 20px;
+}
+
+.green {
+    color: #18a218;
+    font-weight: 600;
+}
+
+/* TRACK ORDER BUTTON */
+.btn-box {
+    text-align: right;
+    margin-top: 30px;
+}
+
+.track-btn {
+    background: #2979ff;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 992px) {
+    .container {
+        margin-left: 50px;
+        padding: 0 20px;
+    }
+
+    .order-header {
+        grid-template-columns: repeat(2, 1fr) 1fr;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .order-header h4 {
+        font-size: 20px;
+    }
+
+    .order-header p {
+        font-size: 18px;
+    }
+
+    .invoice-btn {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .product-card {
+        flex-direction: column;
+        gap: 15px;
+        height: auto;
+        padding: 15px;
+    }
+
+    .product-img img {
+        width: 150px;
+        margin: 0 auto;
+    }
+
+    .product-details {
+        grid-template-columns: 1fr;
+        padding-left: 0;
+        gap: 10px;
+    }
+
+    .product-details h4 {
+        font-size: 20px;
+    }
+
+    .product-details p {
+        font-size: 18px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 20px;
+        font-size: 18px;
+    }
+
+    .total-row {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 18px;
+    }
+
+    .track-btn {
+        padding: 10px 24px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin-left: 20px;
+        padding: 0 15px;
+    }
+
+    .order-header {
+        grid-template-columns: 1fr 1fr;
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    .invoice-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .product-card {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .product-img img {
+        width: 120px;
+    }
+
+    .product-details h4 {
+        font-size: 18px;
+    }
+
+    .product-details p {
+        font-size: 16px;
+    }
+
+    .detail-row {
+        font-size: 16px;
+        padding: 12px 18px;
+    }
+
+    .total-row {
+        font-size: 16px;
+    }
+
+    .track-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        margin-left: 0;
+        padding: 0 10px;
+    }
+
+    .order-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .order-header h4 {
+        font-size: 18px;
+    }
+
+    .order-header p {
+        font-size: 16px;
+    }
+
+    .invoice-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .product-card {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .product-img img {
+        width: 100px;
+    }
+
+    .product-details {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .product-details h4 {
+        font-size: 16px;
+    }
+
+    .product-details p {
+        font-size: 14px;
+    }
+
+    .detail-row {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .total-row {
+        font-size: 14px;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .track-btn {
+        padding: 8px 18px;
+        font-size: 14px;
+    }
+}
+
+</style>
+</head>
+<body>
+ 
+   <header class="navbar">
+
+    <!-- Left: Logo -->
+    <div class="logo-section">
+        <img src="images/logo.png" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+    <!-- Center: Nav links + Search -->
+   <div class="center-section">
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </nav>
+
+        <!-- Search Box (below navlinks) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+    </div>
+
+        <div class="right-icons">
+    <div class="user-wrapper">
+        <img src="images/user.png" class="user-img" id="userIcon">
+
+        <!-- ACCOUNT MENU DROPDOWN -->
+        <div class="account-menu" id="accountMenu">
+            <h3>My Accounts</h3>
+            <div class="dotted-line"></div>
+
+            <a href="personal.html">Account Information</a>
+            <a href="orders.html">My order</a>
+            <a href="tracking.html">Tracking order</a>
+            <a href="password.html">Password Manager</a>
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+
+    <i class="fa-regular fa-heart" id="heartIcon"></i>
+    <i class="fa-solid fa-cart-shopping" id="cartIcon"></i>
+    <i class="fa-regular fa-bell" id="bellIcon"></i>
+</div>
+</header>
+
+
+<div class="container">
+
+    <!-- ORDER HEADER -->
+    <div class="order-header">
+
+        <div>
+            <h4>Order ID</h4>
+            <p>#SJKD456FH</p>
+        </div>
+
+        <div>
+            <h4>Payment Method</h4>
+            <p>G-PAY</p>
+        </div>
+
+        <div>
+            <h4>Transaction Id</h4>
+            <p>TF59DHJK</p>
+        </div>
+
+        <div>
+            <h4>Estimate Delivery Date</h4>
+            <p>28 June 2025</p>
+        </div>
+
+        <button class="invoice-btn">Download Invoice</button>
+    </div>
+
+
+    <!-- PRODUCT ROW -->
+    <div class="product-card">
+
+        <div class="product-img">
+            <img src="images/wishlist.png" alt="product">
+        </div>
+
+        <div class="product-details">
+
+            <div>
+                <h4>Product</h4>
+                <p>Airpad Pro Earband</p>
+            </div>
+
+            <div>
+                <h4>Date</h4>
+                <p>22 August 2025</p>
+            </div>
+
+            <div>
+                <h4>Price</h4>
+                <p class="green">$29</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SHIPPING -->
+    <div class="detail-row">
+        <span>Shipping</span>
+        <span>Rs.00.0</span>
+    </div>
+
+    <div class="detail-row">
+        <span>Taxes</span>
+        <span>Rs.00.0</span>
+    </div>
+
+    <div class="detail-row">
+        <span>Coupon Discount</span>
+        <span>$ 200</span>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="total-row">
+        <span>Total</span>
+        <span class="green">$29</span>
+    </div>
+
+    <!-- BUTTON -->
+    <div class="btn-box">
+    <button class="track-btn" onclick="window.location.href='tracking.html'">
+    Track Order
+</button>
+
+    </div>
+
+</div>
+
+
+<footer class="footer">
+  <div class="footer-row">
+
+   <div class="logo-section">
+        <img src="images/logo.png" alt="Logo" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+
+    <!-- Customer service -->
+    <div class="footer-col">
+      <h3>Customer service</h3>
+      <a href="#">My Account</a>
+      <a href="#">Checkup</a>
+      <a href="#">FAQ</a>
+      <a href="#">Return</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h3>Company</h3>
+      <a href="#">About us</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact us</a>
+      <a href="#">policy</a>
+    </div>
+
+    <!-- Our information -->
+    <div class="footer-col">
+      <h3>Our information</h3>
+      <a href="#">Privacy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Customer Feed back</a>
+    </div>
+
+    <!-- Contact section -->
+    <div class="footer-contact">
+      <p><strong>Mobile:</strong> 123-456-789</p>
+      <p><strong>Email:</strong> Airnew@gmail.com</p>
+      <p><strong>Address:</strong> 12, north city-001</p>
+
+     
+      <div class="social-icons">
+        <img src="images/whatapp.png" alt="WhatsApp">
+        <img src="images/facebook.png" alt="Facebook">
+        <img src="images/insta.png" alt="Instagram">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 airnew. co. All rights reserved.</p>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+
+<script>
+    const userIcon = document.getElementById("userIcon");
+    const accountMenu = document.getElementById("accountMenu");
+
+    // Toggle dropdown
+    userIcon.addEventListener("click", () => {
+        accountMenu.style.display =
+            accountMenu.style.display === "block" ? "none" : "block";
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (event) => {
+        if (!userIcon.contains(event.target) &&
+            !accountMenu.contains(event.target)) {
+            accountMenu.style.display = "none";
+        }
+    });
+
+    // Redirect icons
+    document.getElementById("heartIcon").onclick = () => {
+        window.location.href = "wishlist.html";
+    };
+
+    document.getElementById("cartIcon").onclick = () => {
+        window.location.href = "cart.html";
+    };
+
+    document.getElementById("bellIcon").onclick = () => {
+        window.location.href = "notifications.html";
+    };
+</script>
+
+</body>
+</html>

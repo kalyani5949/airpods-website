@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    .nav-links .active {
+    color: #2F71FF;
+}
+
+  h2 {
+        text-align: center;
+        margin: 25px 0 30px;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .payment-container {
+        width: 90%;
+        max-width: 1100px;
+        margin: auto;
+        border: 1px solid #ccc;
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    .top-section {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .product-img-box {
+        flex: 1.3;
+        min-width: 280px;
+        border: 2px solid #000;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .product-img-box img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .product-details {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .product-details h4 {
+        margin-bottom: 5px;
+        font-size: 18px;
+    }
+
+    .product-details p {
+        margin: 7px 0;
+        line-height: 1.4;
+    }
+
+    .green {
+        color: green;
+        font-weight: bold;
+    }
+
+    .summary-box {
+        flex: 1;
+        min-width: 260px;
+        border: 2px solid #000;
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    .summary-box h4 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .summary-box table {
+        width: 100%;
+        margin-top: 10px;
+        font-size: 15px;
+    }
+
+    .summary-box td {
+        padding: 5px 0;
+    }
+
+    .summary-total {
+        border-top: 1px dotted #777;
+        padding-top: 10px;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .pay-title {
+        text-align: center;
+        font-size: 22px;
+        margin: 40px 0 10px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .dropdown-icon {
+        font-size: 20px;
+        margin-bottom: 50px;
+    }
+
+    /* Dropdown section */
+    .payment-dropdown {
+        width: 100%;
+        max-width: 500px;
+        margin: auto;
+        border: 1px solid #ccc;
+        padding: 20px;
+        border-radius: 10px;
+        display: none;
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .payment-dropdown select {
+        width: 90%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #888;
+        font-size: 16px;
+    }
+
+    .pay-btn {
+        display: inline-block;
+        background: #2d7df4;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    /* Popup Overlay */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Popup Box */
+.popup-box {
+    width: 420px;
+    background: #1e78ff;
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+    display: flex;
+    gap: 15px;
+}
+
+/* Left form area */
+.popup-left {
+    flex: 1;
+}
+
+.popup-left label {
+    display: block;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.popup-left input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+}
+
+/* Right logo */
+.popup-right img {
+    width: 130px;
+    height: auto;
+    border-radius: 20px;
+}
+
+/* Proceed Button */
+.popup-btn {
+    margin-top: 20px;
+    background: white;
+    color: #1e78ff;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Success Popup Overlay */
+.success-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Success Box */
+.success-box {
+    background: #1e78ff;
+    color: white;
+    padding: 35px 50px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 18px;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 992px) {
+    .payment-container {
+        padding: 20px;
+    }
+
+    .top-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .product-img-box,
+    .summary-box,
+    .product-details {
+        min-width: 100%;
+    }
+
+    .product-img-box img {
+        width: 100%;
+    }
+
+    .product-details h4 {
+        font-size: 16px;
+    }
+
+    .product-details p {
+        font-size: 15px;
+    }
+
+    .summary-box h4 {
+        font-size: 16px;
+    }
+
+    .summary-box table {
+        font-size: 14px;
+    }
+
+    .pay-title {
+        font-size: 20px;
+    }
+
+    .dropdown-icon {
+        font-size: 18px;
+    }
+
+    .payment-dropdown select {
+        width: 95%;
+        font-size: 15px;
+    }
+
+    .pay-btn {
+        font-size: 15px;
+        padding: 10px 20px;
+    }
+
+    .popup-box {
+        width: 360px;
+    }
+
+    .popup-left label {
+        font-size: 15px;
+    }
+
+    .popup-left input {
+        font-size: 13px;
+    }
+
+    .popup-right img {
+        width: 100px;
+    }
+
+    .popup-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+
+    .success-box {
+        padding: 25px 35px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .payment-container {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .top-section {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .product-img-box,
+    .summary-box,
+    .product-details {
+        min-width: 100%;
+    }
+
+    .product-details h4 {
+        font-size: 15px;
+    }
+
+    .product-details p {
+        font-size: 14px;
+    }
+
+    .summary-box h4 {
+        font-size: 15px;
+    }
+
+    .summary-box table {
+        font-size: 13px;
+    }
+
+    .pay-title {
+        font-size: 18px;
+    }
+
+    .dropdown-icon {
+        font-size: 16px;
+    }
+
+    .payment-dropdown select {
+        font-size: 14px;
+    }
+
+    .pay-btn {
+        font-size: 14px;
+        padding: 8px 18px;
+    }
+
+    .popup-box {
+        width: 300px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .popup-right img {
+        width: 90px;
+    }
+
+    .popup-btn {
+        font-size: 13px;
+        padding: 6px 18px;
+    }
+
+    .success-box {
+        padding: 20px 30px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .payment-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .top-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .product-img-box,
+    .summary-box,
+    .product-details {
+        min-width: 100%;
+    }
+
+    .product-details h4 {
+        font-size: 14px;
+    }
+
+    .product-details p {
+        font-size: 13px;
+    }
+
+    .summary-box h4 {
+        font-size: 14px;
+    }
+
+    .summary-box table {
+        font-size: 12px;
+    }
+
+    .pay-title {
+        font-size: 16px;
+    }
+
+    .dropdown-icon {
+        font-size: 14px;
+    }
+
+    .payment-dropdown select {
+        font-size: 13px;
+    }
+
+    .pay-btn {
+        font-size: 13px;
+        padding: 6px 16px;
+    }
+
+    .popup-box {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .popup-left label {
+        font-size: 13px;
+    }
+
+    .popup-left input {
+        font-size: 12px;
+    }
+
+    .popup-right img {
+        width: 80px;
+    }
+
+    .popup-btn {
+        font-size: 12px;
+        padding: 6px 16px;
+    }
+
+    .success-box {
+        padding: 15px 20px;
+        font-size: 14px;
+    }
+}
+
+
+
+</style>
+</head>
+<body>
+ 
+    <header class="navbar">
+
+    <!-- Left: Logo -->
+    <div class="logo-section">
+        <img src="images/logo.png" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+    <!-- Center: Nav links + Search -->
+   <div class="center-section">
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </nav>
+
+        <!-- Search Box (below navlinks) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+    </div>
+
+  
+   <div class="right-icons">
+    <div class="user-wrapper">
+        <img src="images/user.png" class="user-img" id="userIcon">
+
+        <!-- ACCOUNT MENU DROPDOWN -->
+        <div class="account-menu" id="accountMenu">
+            <h3>My Accounts</h3>
+            <div class="dotted-line"></div>
+
+            <a href="personal.html">Account Information</a>
+            <a href="orders.html">My order</a>
+            <a href="tracking.html">Tracking order</a>
+            <a href="password.html">Password Manager</a>
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+
+    <i class="fa-regular fa-heart" id="heartIcon"></i>
+    <i class="fa-solid fa-cart-shopping" id="cartIcon"></i>
+    <i class="fa-regular fa-bell" id="bellIcon"></i>
+</div>
+</header>
+
+
+<h2>Payment Section</h2>
+
+<div class="payment-container">
+
+    <div class="top-section">
+
+        <!-- Product Image -->
+        <div class="product-img-box">
+            <img src="images/wishlist.png" alt="Product">
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-details">
+            <h4>Product</h4>
+            <p>Airpad Pro Earband</p>
+
+            <h4>Date</h4>
+            <p>22 August 2025</p>
+
+            <h4>Price</h4>
+            <p class="green">$29</p>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="summary-box">
+            <h4>Order Summary</h4>
+            <table>
+                <tr><td>Items</td><td>1</td></tr>
+                <tr><td>Subtotal</td><td>$31</td></tr>
+                <tr><td>Shipping</td><td>$0.00</td></tr>
+                <tr><td>Taxes</td><td>$0.00</td></tr>
+                <tr><td>Coupon Discount</td><td>$2.00</td></tr>
+            </table>
+
+            <table class="summary-total">
+                <tr><td>Total</td><td class="green">$29</td></tr>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- Payment Dropdown Title -->
+<div class="pay-title" onclick="togglePayment()">
+    Payment <span class="dropdown-icon">⌄</span>
+</div>
+
+<!-- Payment Options Dropdown -->
+<div class="payment-dropdown" id="paymentBox">
+    <select id="paymentMethod">
+        <option disabled selected>Select Payment Method</option>
+        <option value="Google Pay">Google Pay</option>
+        <option value="UPI">UPI</option>
+        <option value="PhonePe">PhonePe</option>
+    </select>
+
+<button class="popup-btn" onclick="finishPayment()">Proceed</button>
+
+</div>
+
+<!-- Google Pay Popup -->
+<div id="gpayPopup" class="popup-overlay">
+    <div class="popup-box">
+        <div class="popup-left">
+            <label>Name :</label>
+            <input type="text" placeholder="Enter Name">
+
+            <label>Enter UPI ID</label>
+            <input type="text" placeholder="example@upi">
+
+            <button class="popup-btn">Proceed</button>
+        </div>
+
+        <div class="popup-right">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" alt="GPay">
+        </div>
+    </div>
+</div>
+
+<!-- Payment Success Popup -->
+<div id="successPopup" class="success-overlay">
+    <div class="success-box">
+        <h2>Payment Successful</h2>
+        <p>Your transaction is completed!</p>
+    </div>
+</div>
+
+
+<footer class="footer">
+  <div class="footer-row">
+
+   <div class="logo-section">
+        <img src="images/logo.png" alt="Logo" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+
+    <!-- Customer service -->
+    <div class="footer-col">
+      <h3>Customer service</h3>
+      <a href="#">My Account</a>
+      <a href="#">Checkup</a>
+      <a href="#">FAQ</a>
+      <a href="#">Return</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h3>Company</h3>
+      <a href="#">About us</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact us</a>
+      <a href="#">policy</a>
+    </div>
+
+    <!-- Our information -->
+    <div class="footer-col">
+      <h3>Our information</h3>
+      <a href="#">Privacy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Customer Feed back</a>
+    </div>
+
+    <!-- Contact section -->
+    <div class="footer-contact">
+      <p><strong>Mobile:</strong> 123-456-789</p>
+      <p><strong>Email:</strong> Airnew@gmail.com</p>
+      <p><strong>Address:</strong> 12, north city-001</p>
+
+     
+      <div class="social-icons">
+        <img src="images/whatapp.png" alt="WhatsApp">
+        <img src="images/facebook.png" alt="Facebook">
+        <img src="images/insta.png" alt="Instagram">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 airnew. co. All rights reserved.</p>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+
+<script>
+function togglePayment() {
+    const box = document.getElementById("paymentBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function proceed() {
+    const method = document.getElementById("paymentMethod").value;
+    if (!method) {
+        alert("Please select a payment method.");
+        return;
+    }
+    alert("You chose: " + method);
+}
+
+function proceed() {
+    const method = document.getElementById("paymentMethod").value;
+
+    if (method === "Google Pay") {
+        document.getElementById("gpayPopup").style.display = "flex";
+    } else {
+        alert("You selected: " + method);
+    }
+}
+
+// Close popup when clicking outside
+window.onclick = function(e){
+    const popup = document.getElementById("gpayPopup");
+    if (e.target === popup) {
+        popup.style.display = "none";
+    }
+}
+
+function finishPayment() {
+    // Close GPay popup
+    document.getElementById("gpayPopup").style.display = "none";
+
+    // Show success popup
+    document.getElementById("successPopup").style.display = "flex";
+
+    // Redirect after 3 seconds
+    setTimeout(() => {
+        window.location.href = "orders.html";
+    }, 3000);
+}
+
+</script>
+
+
+</body>
+</html>

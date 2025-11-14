@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    .nav-links .active {
+    color: #2F71FF;
+}
+
+.blog-wrapper {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    font-family: "Poppins", sans-serif;
+}
+
+.blog-title {
+    text-align: center;
+    font-size: 35px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.blog-intro {
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    font-size: 25px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* GRID OF 5 ITEMS → 4 ARTICLES + CENTER IMAGE */
+.blog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px 80px;
+    position: relative;
+    margin-top: 40px;
+}
+
+/* CENTER AIRPOD IMAGE – placed in middle of all articles */
+.center-image {
+    grid-column: 1 / 3;
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.earbud-img {
+    width: 300px;
+}
+
+
+/* INDIVIDUAL ARTICLE ITEMS */
+.blog-item h3 {
+    font-size: 30px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.blog-item p {
+    font-size: 28px;
+    line-height: 1.6;
+}
+
+.sub {
+    font-weight: 500;
+    margin: 5px 0;
+}
+
+/* ARTICLE TOP IMAGES */
+.blog-img {
+    width: 260px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+
+    .blog-title {
+        font-size: 32px;
+        margin-bottom: 35px;
+    }
+
+    .blog-intro {
+        font-size: 22px;
+    }
+
+    .blog-grid {
+        gap: 40px 60px;
+    }
+
+    .blog-item h3 {
+        font-size: 28px;
+    }
+
+    .blog-item p {
+        font-size: 24px;
+    }
+
+    .earbud-img {
+        width: 260px;
+    }
+
+    .blog-img {
+        width: 230px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .blog-wrapper {
+        width: 92%;
+    }
+
+    .blog-title {
+        font-size: 28px;
+    }
+
+    .blog-intro {
+        font-size: 20px;
+        line-height: 1.55;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        margin-top: 30px;
+    }
+
+    .center-image {
+        grid-column: auto; /* no span needed */
+    }
+
+    .earbud-img {
+        width: 230px;
+    }
+
+    .blog-item h3 {
+        font-size: 26px;
+    }
+
+    .blog-item p {
+        font-size: 21px;
+    }
+
+    .blog-img {
+        width: 240px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .blog-title {
+        font-size: 25px;
+    }
+
+    .blog-intro {
+        font-size: 18px;
+        margin-bottom: 40px;
+    }
+
+    .blog-grid {
+        gap: 35px;
+    }
+
+    .earbud-img {
+        width: 200px;
+    }
+
+    .blog-item h3 {
+        font-size: 22px;
+        text-align: left;
+    }
+
+    .blog-item p {
+        font-size: 18px;
+        line-height: 1.55;
+    }
+
+    .blog-img {
+        width: 200px;
+        height: 140px;
+    }
+}
+
+
+
+
+
+</style>
+</head>
+<body>
+ 
+    <header class="navbar">
+
+    <!-- Left: Logo -->
+    <div class="logo-section">
+        <img src="images/logo.png" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+    <!-- Center: Nav links + Search -->
+   <div class="center-section">
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a href="home.html" >Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="blogs.html" class="active">Blogs</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </nav>
+
+        <!-- Search Box (below navlinks) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+    </div>
+
+  
+    <div class="right-icons">
+    <div class="user-wrapper">
+        <img src="images/user.png" class="user-img" id="userIcon">
+
+        <!-- ACCOUNT MENU DROPDOWN -->
+        <div class="account-menu" id="accountMenu">
+            <h3>My Accounts</h3>
+            <div class="dotted-line"></div>
+
+            <a href="personal.html">Account Information</a>
+            <a href="orders.html">My order</a>
+            <a href="tracking.html">Tracking order</a>
+            <a href="password.html">Password Manager</a>
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+
+    <i class="fa-regular fa-heart" id="heartIcon"></i>
+    <i class="fa-solid fa-cart-shopping" id="cartIcon"></i>
+    <i class="fa-regular fa-bell" id="bellIcon"></i>
+</div>
+
+
+</header>
+<section class="blog-wrapper">
+
+    <h2 class="blog-title">AirPods Blog</h2>
+
+    <p class="blog-intro">
+          <strong>Welcome to the AirPods Blog</strong> – your destination for the latest updates, tips, and stories about 
+        AirPods, music, and wireless audio technology. Stay connected with guides, comparisons, and lifestyle 
+        articles designed for music lovers and tech enthusiasts.
+    </p>
+
+    <div class="blog-grid">
+
+        <!-- Article 1 -->
+        <div class="blog-item">
+            <img src="images/blog1.png" class="blog-img">
+            <h3>1. AirPods Buying Guide:</h3><br><br>
+            <p class="sub">Which Model Is Right for You?</p><br><br>
+            <p>Compare AirPods, AirPods Pro, and AirPods Max to find the perfect fit for your lifestyle.</p>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="blog-item">
+            <img src="images/blog2.png" class="blog-img">
+            <h3>2. Tips & Tricks:</h3><br><br>
+            <p class="sub">Get the Best Sound from Your AirPods</p><br><br>
+            <p>Discover hidden features, sound settings, and hacks to maximize your AirPods experience.</p>
+        </div>
+
+        <!-- CENTER BIG IMAGE -->
+        <div class="center-image">
+            <img src="images/blog3.png" class="earbud-img">
+        </div>
+
+        <!-- Article 3 -->
+        <div class="blog-item">
+            <h3>3. AirPods Pro Noise Cancellation:</h3><br><br>
+            <p class="sub">Is it Worth It?</p><br><br>
+            <p>A deep dive into how Active Noise Cancellation works and when it makes the biggest difference.</p>
+        </div>
+
+        <!-- Article 4 -->
+        <div class="blog-item">
+            <h3>4. AirPods vs. Other Wireless Earbuds:</h3><br><br>
+            <p class="sub">The Honest Comparison</p><br><br>
+            <p>See how AirPods stack up against competitors in sound quality, design, and battery life.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<footer class="footer">
+  <div class="footer-row">
+
+   <div class="logo-section">
+        <img src="images/logo.png" alt="Logo" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+
+    <!-- Customer service -->
+    <div class="footer-col">
+      <h3>Customer service</h3>
+      <a href="#">My Account</a>
+      <a href="#">Checkup</a>
+      <a href="#">FAQ</a>
+      <a href="#">Return</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h3>Company</h3>
+      <a href="#">About us</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact us</a>
+      <a href="#">policy</a>
+    </div>
+
+    <!-- Our information -->
+    <div class="footer-col">
+      <h3>Our information</h3>
+      <a href="#">Privacy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Customer Feed back</a>
+    </div>
+
+    <!-- Contact section -->
+    <div class="footer-contact">
+      <p><strong>Mobile:</strong> 123-456-789</p>
+      <p><strong>Email:</strong> Airnew@gmail.com</p>
+      <p><strong>Address:</strong> 12, north city-001</p>
+
+     
+      <div class="social-icons">
+        <img src="images/whatapp.png" alt="WhatsApp">
+        <img src="images/facebook.png" alt="Facebook">
+        <img src="images/insta.png" alt="Instagram">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 airnew. co. All rights reserved.</p>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+
+<script>
+    const userIcon = document.getElementById("userIcon");
+    const accountMenu = document.getElementById("accountMenu");
+
+    // Toggle dropdown
+    userIcon.addEventListener("click", () => {
+        accountMenu.style.display =
+            accountMenu.style.display === "block" ? "none" : "block";
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (event) => {
+        if (!userIcon.contains(event.target) &&
+            !accountMenu.contains(event.target)) {
+            accountMenu.style.display = "none";
+        }
+    });
+
+    // Redirect icons
+    document.getElementById("heartIcon").onclick = () => {
+        window.location.href = "wishlist.html";
+    };
+
+    document.getElementById("cartIcon").onclick = () => {
+        window.location.href = "cart.html";
+    };
+
+    document.getElementById("bellIcon").onclick = () => {
+        window.location.href = "notifications.html";
+    };
+</script>
+
+</body>
+</html>

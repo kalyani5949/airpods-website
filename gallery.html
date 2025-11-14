@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    .nav-links .active {
+    color: #2F71FF;
+}
+
+body {
+    padding: 40px;
+    background: #fff;
+}
+
+
+.gallery-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+/* MAIN TITLE */
+.gallery-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* SUBTITLE */
+.gallery-subtitle {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+
+/* MAIN LAYOUT */
+.gallery-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 40px;
+}
+
+/* LEFT SIDE TEXT */
+.gallery-text {
+    flex: 1;
+    text-align: left;
+}
+
+.gallery-block {
+    margin-bottom: 60px;
+}
+
+.gallery-block h3 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.gallery-block p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* RIGHT SIDE IMAGE */
+.gallery-image img {
+    width: 520px;
+    height: auto;
+    border-radius: 25px;
+    object-fit: cover;
+}
+
+
+/* --- TOP SECTION --- */
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: center;
+}
+
+.block {
+    width: 30%;
+}
+
+.desc {
+    margin-top: 10px;
+    color: #555;
+    font-size: 20px;
+    line-height: 1.5;
+    text-align: left;
+    margin-left: 100px;
+}
+
+/* Center item (Airpad 3rd Generation) */
+.center-main {
+    width: 40%;
+    text-align: center;
+}
+
+.center-image {
+    width: 280px;
+    margin-bottom: 10px;
+}
+
+.center-title {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* --- BOTTOM SECTION --- */
+.bottom-section {
+    margin-top: 40px;
+    display: flex;
+    border:none;
+    justify-content: space-between;
+    text-align: center;
+}
+.product-card {
+    border: none !important;
+}
+
+.product-card img {
+    width: 250px;
+    margin-bottom: 10px;
+     border: none !important;
+}
+
+.product-card h3 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+/* Rating box centered */
+.rating-box {
+    width: 33%;
+    text-align: center;
+    margin-top: 80px;
+}
+
+.rating-box h3 {
+    font-size: 35px;
+    margin-bottom: 10px;
+       color: #1D7CFF;
+}
+
+.rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.star {
+    font-size: 60px;
+    color: #1D7CFF;
+}
+
+.rate {
+    font-size: 50px;
+    color: #1D7CFF;
+    font-weight: 600;
+}
+
+.review-count {
+    color: #1D7CFF;
+    margin-top: 5px;
+      font-size: 30px;
+}
+
+
+@media (max-width: 992px) {
+    .gallery-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .gallery-text {
+        text-align: center;
+    }
+
+    .gallery-image img {
+        width: 80%;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .top-section {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .block,
+    .center-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .desc {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .center-image {
+        width: 220px;
+    }
+
+    .center-title {
+        font-size: 24px;
+    }
+
+    .bottom-section {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .product-card img {
+        width: 200px;
+    }
+
+    .product-card h3 {
+        font-size: 22px;
+    }
+
+    .rating-box {
+        margin-top: 40px;
+        width: 100%;
+    }
+
+    .rating-box h3 {
+        font-size: 28px;
+    }
+
+    .star {
+        font-size: 50px;
+    }
+
+    .rate {
+        font-size: 40px;
+    }
+
+    .review-count {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-container {
+        gap: 30px;
+    }
+
+    .gallery-image img {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .center-image {
+        width: 180px;
+    }
+
+    .center-title {
+        font-size: 20px;
+    }
+
+    .block h3 {
+        font-size: 20px;
+    }
+
+    .block p {
+        font-size: 16px;
+    }
+
+    .desc {
+        font-size: 16px;
+    }
+
+    .product-card img {
+        width: 180px;
+    }
+
+    .product-card h3 {
+        font-size: 20px;
+    }
+
+    .rating-box h3 {
+        font-size: 24px;
+    }
+
+    .star {
+        font-size: 40px;
+    }
+
+    .rate {
+        font-size: 32px;
+    }
+
+    .review-count {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding: 20px;
+    }
+
+    .gallery-title {
+        font-size: 24px;
+    }
+
+    .gallery-subtitle {
+        font-size: 16px;
+    }
+
+    .gallery-container {
+        gap: 20px;
+    }
+
+    .gallery-image img {
+        max-width: 300px;
+    }
+
+    .center-image {
+        width: 140px;
+    }
+
+    .center-title {
+        font-size: 18px;
+    }
+
+    .block h3 {
+        font-size: 18px;
+    }
+
+    .block p {
+        font-size: 14px;
+    }
+
+    .desc {
+        font-size: 14px;
+    }
+
+    .product-card img {
+        width: 150px;
+    }
+
+    .product-card h3 {
+        font-size: 18px;
+    }
+
+    .rating-box {
+        margin-top: 30px;
+    }
+
+    .rating-box h3 {
+        font-size: 20px;
+    }
+
+    .star {
+        font-size: 32px;
+    }
+
+    .rate {
+        font-size: 26px;
+    }
+
+    .review-count {
+        font-size: 18px;
+    }
+}
+
+
+
+</style>
+</head>
+<body>
+ 
+    <header class="navbar">
+
+    <!-- Left: Logo -->
+    <div class="logo-section">
+        <img src="images/logo.png" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+    <!-- Center: Nav links + Search -->
+   <div class="center-section">
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a href="home.html" >Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </nav>
+
+        <!-- Search Box (below navlinks) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+    </div>
+
+  
+   <div class="right-icons">
+    <div class="user-wrapper">
+        <img src="images/user.png" class="user-img" id="userIcon">
+
+        <!-- ACCOUNT MENU DROPDOWN -->
+        <div class="account-menu" id="accountMenu">
+            <h3>My Accounts</h3>
+            <div class="dotted-line"></div>
+
+            <a href="personal.html">Account Information</a>
+            <a href="orders.html">My order</a>
+            <a href="tracking.html">Tracking order</a>
+            <a href="password.html">Password Manager</a>
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+
+    <i class="fa-regular fa-heart" id="heartIcon"></i>
+    <i class="fa-solid fa-cart-shopping" id="cartIcon"></i>
+    <i class="fa-regular fa-bell" id="bellIcon"></i>
+</div>
+
+</header>
+
+
+<section class="gallery-section">
+
+    <h2 class="gallery-title">Our Airpad Gallery</h2>
+
+    <p class="gallery-subtitle">
+        Discover the sleek design, premium build, and ultimate comfort of AirPad through our curated gallery.
+    </p>
+
+    <div class="gallery-container">
+
+        <!-- LEFT TEXT CONTENT -->
+        <div class="gallery-text">
+
+            <div class="gallery-block">
+                <h3>In-Use Gallery</h3>
+                <p>
+                    Stay Connected Anytime, Anywhere <br>
+                    AirPad Moves With Your Lifestyle
+                </p>
+            </div>
+
+            <div class="gallery-block">
+                <h3>Close-up Details</h3>
+                <p>
+                    Precision Engineering, Inside & Out <br>
+                    Every Curve Designed for You
+                </p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="gallery-image">
+            <img src="images/signup.png" alt="AirPad User Image">
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<div class="top-section">
+
+    <!-- Left -->
+    <div class="block">
+        <h2>Lifestyle Shots</h2>
+        <p class="desc">Seamless Fit for Work, Play & Travel<br>Your Everyday Comfort Partner</p>
+    </div>
+
+    <!-- Center item -->
+    <div class="center-main">
+        <img src="images/pop2.png" class="center-image" alt="Airpad 3rd Generation">
+        <h3 class="center-title">Airpad 3rd Generation</h3>
+    </div>
+
+    <!-- Right -->
+    <div class="block">
+        <h2>Product Showcase</h2>
+        <p class="desc">Minimalist Design, Maximum Impact<br>Crafted for Elegance & Durability</p>
+    </div>
+
+</div>
+
+
+<!-- Bottom section: two products with rating centered -->
+<div class="bottom-section">
+
+    <!-- Left product -->
+    <div class="product-card">
+        <img src="images/maxpro.png" alt="Airpad Max Pro">
+        <h3>Airpad Max Pro</h3>
+    </div>
+
+    <!-- Rating Center -->
+    <div class="rating-box">
+        <h3>Review</h3>
+        <div class="rating">
+            <span class="star">★</span>
+            <span class="rate">4.8</span>
+        </div>
+        <p class="review-count">( 345 Reviews )</p>
+    </div>
+
+    <!-- Right product -->
+    <div class="product-card">
+        <img src="images/pop3.png" alt="Airpad Max">
+        <h3>Airpad Max</h3>
+    </div>
+
+</div>
+
+
+
+    
+
+
+<footer class="footer">
+  <div class="footer-row">
+
+   <div class="logo-section">
+        <img src="images/logo.png" alt="Logo" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+
+    <!-- Customer service -->
+    <div class="footer-col">
+      <h3>Customer service</h3>
+      <a href="#">My Account</a>
+      <a href="#">Checkup</a>
+      <a href="#">FAQ</a>
+      <a href="#">Return</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h3>Company</h3>
+      <a href="#">About us</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact us</a>
+      <a href="#">policy</a>
+    </div>
+
+    <!-- Our information -->
+    <div class="footer-col">
+      <h3>Our information</h3>
+      <a href="#">Privacy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Customer Feed back</a>
+    </div>
+
+    <!-- Contact section -->
+    <div class="footer-contact">
+      <p><strong>Mobile:</strong> 123-456-789</p>
+      <p><strong>Email:</strong> Airnew@gmail.com</p>
+      <p><strong>Address:</strong> 12, north city-001</p>
+
+     
+      <div class="social-icons">
+        <img src="images/whatapp.png" alt="WhatsApp">
+        <img src="images/facebook.png" alt="Facebook">
+        <img src="images/insta.png" alt="Instagram">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 airnew. co. All rights reserved.</p>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+
+<script>
+    const userIcon = document.getElementById("userIcon");
+    const accountMenu = document.getElementById("accountMenu");
+
+    // Toggle dropdown
+    userIcon.addEventListener("click", () => {
+        accountMenu.style.display =
+            accountMenu.style.display === "block" ? "none" : "block";
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (event) => {
+        if (!userIcon.contains(event.target) &&
+            !accountMenu.contains(event.target)) {
+            accountMenu.style.display = "none";
+        }
+    });
+
+    // Redirect icons
+    document.getElementById("heartIcon").onclick = () => {
+        window.location.href = "wishlist.html";
+    };
+
+    document.getElementById("cartIcon").onclick = () => {
+        window.location.href = "cart.html";
+    };
+
+    document.getElementById("bellIcon").onclick = () => {
+        window.location.href = "notifications.html";
+    };
+</script>
+</body>
+</html>

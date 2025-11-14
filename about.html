@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    .nav-links .active {
+    color: #2F71FF;
+}
+
+.about-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* MAIN HEADING */
+.about-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* TOP PARAGRAPH */
+.about-text {
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+/* IMAGE SECTION */
+.about-image-box {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.about-image-box img {
+    width: 100%;
+    border-radius: 3px;
+    display: block;
+}
+
+/* BOTTOM PARAGRAPH */
+.about-bottom {
+    font-size: 22px;
+    margin-top: 30px;
+    line-height: 1.7;
+}
+
+@media (max-width: 992px) {
+
+    .about-title {
+        font-size: 24px;
+    }
+
+    .about-text,
+    .about-bottom {
+        font-size: 19px;
+        line-height: 1.65;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .about-section {
+        padding: 0 15px;
+    }
+
+    .about-title {
+        font-size: 22px;
+    }
+
+    .about-text,
+    .about-bottom {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .about-image-box {
+        margin: 15px 0;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .about-section {
+        margin: 30px auto;
+        padding: 0 12px;
+    }
+
+    .about-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .about-text {
+        font-size: 17px;
+        line-height: 1.55;
+        margin-bottom: 25px;
+    }
+
+    .about-bottom {
+        font-size: 18px;
+        line-height: 1.55;
+        margin-top: 25px;
+    }
+
+    .about-image-box img {
+        border-radius: 2px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+ 
+    <header class="navbar">
+
+    <!-- Left: Logo -->
+    <div class="logo-section">
+        <img src="images/logo.png" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+    <!-- Center: Nav links + Search -->
+   <div class="center-section">
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+            <a href="home.html" >Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html" class="active">About Us</a>
+        </nav>
+
+        <!-- Search Box (below navlinks) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+    </div>
+
+  
+    <div class="right-icons">
+    <div class="user-wrapper">
+        <img src="images/user.png" class="user-img" id="userIcon">
+
+        <!-- ACCOUNT MENU DROPDOWN -->
+        <div class="account-menu" id="accountMenu">
+            <h3>My Accounts</h3>
+            <div class="dotted-line"></div>
+
+            <a href="personal.html">Account Information</a>
+            <a href="orders.html">My order</a>
+            <a href="tracking.html">Tracking order</a>
+            <a href="password.html">Password Manager</a>
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+
+    <i class="fa-regular fa-heart" id="heartIcon"></i>
+    <i class="fa-solid fa-cart-shopping" id="cartIcon"></i>
+    <i class="fa-regular fa-bell" id="bellIcon"></i>
+</div>
+
+
+</header>
+
+
+
+<section class="about-section">
+
+    <h2 class="about-title">About AirPad – Redefining Everyday Comfort & Technology</h2>
+
+    <p class="about-text">
+        At <strong>AirPad</strong>, we believe technology should be simple, stylish, and seamless. 
+        Our mission is to design smart products that blend innovation with comfort, making your daily 
+        life easier and more connected. From cutting-edge wearables to premium accessories, every AirPad 
+        product is crafted with precision, durability, and user-friendly design at its core.
+    </p>
+
+    <div class="about-image-box">
+        <img src="images/about.png" alt="Technology Image">
+    </div>
+
+    <p class="about-bottom">
+        <strong>We’re not just building gadgets</strong> — we’re creating experiences that keep you healthy, 
+        connected, and ahead of the curve.
+    </p>
+
+</section>
+
+
+<footer class="footer">
+  <div class="footer-row">
+
+   <div class="logo-section">
+        <img src="images/logo.png" alt="Logo" class="logo-img">
+        <h2 class="brand-name">airnew</h2>
+    </div>
+
+
+    <!-- Customer service -->
+    <div class="footer-col">
+      <h3>Customer service</h3>
+      <a href="#">My Account</a>
+      <a href="#">Checkup</a>
+      <a href="#">FAQ</a>
+      <a href="#">Return</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h3>Company</h3>
+      <a href="#">About us</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact us</a>
+      <a href="#">policy</a>
+    </div>
+
+    <!-- Our information -->
+    <div class="footer-col">
+      <h3>Our information</h3>
+      <a href="#">Privacy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Customer Feed back</a>
+    </div>
+
+    <!-- Contact section -->
+    <div class="footer-contact">
+      <p><strong>Mobile:</strong> 123-456-789</p>
+      <p><strong>Email:</strong> Airnew@gmail.com</p>
+      <p><strong>Address:</strong> 12, north city-001</p>
+
+    
+      <div class="social-icons">
+        <img src="images/whatapp.png" alt="WhatsApp">
+        <img src="images/facebook.png" alt="Facebook">
+        <img src="images/insta.png" alt="Instagram">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 airnew. co. All rights reserved.</p>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+    const userIcon = document.getElementById("userIcon");
+    const accountMenu = document.getElementById("accountMenu");
+
+    // Toggle dropdown
+    userIcon.addEventListener("click", () => {
+        accountMenu.style.display =
+            accountMenu.style.display === "block" ? "none" : "block";
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (event) => {
+        if (!userIcon.contains(event.target) &&
+            !accountMenu.contains(event.target)) {
+            accountMenu.style.display = "none";
+        }
+    });
+
+    // Redirect icons
+    document.getElementById("heartIcon").onclick = () => {
+        window.location.href = "wishlist.html";
+    };
+
+    document.getElementById("cartIcon").onclick = () => {
+        window.location.href = "cart.html";
+    };
+
+    document.getElementById("bellIcon").onclick = () => {
+        window.location.href = "notifications.html";
+    };
+</script>
+
+</body>
+</html>
